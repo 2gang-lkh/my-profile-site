@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이경훈 — 구조엔지니어</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg:      '#111827',
+            card:    '#1F2937',
+            accent:  '#D97706',
+            'accent-light': '#F59E0B',
+            primary: '#F9FAFB',
+            muted:   '#9CA3AF',
+          },
+          fontFamily: {
+            sans: ['Pretendard', 'Noto Sans KR', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    * { scroll-behavior: smooth; }
+
+    body {
+      background-color: #111827;
+      color: #F9FAFB;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #111827; }
+    ::-webkit-scrollbar-thumb { background: #D97706; border-radius: 3px; }
+
+    /* ── Nav ── */
+    #navbar {
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    #navbar.scrolled {
+      background: rgba(17, 24, 39, 0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(217, 119, 6, 0.2);
+    }
+
+    /* ── Hero grid pattern ── */
+    .hero-pattern {
+      background-color: #111827;
+      background-image:
+        linear-gradient(rgba(217,119,6,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(217,119,6,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* ── Cursor blink ── */
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.1em;
+      background: #D97706;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Skill card hover ── */
+    .skill-card {
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .skill-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(217, 119, 6, 0.18);
+      border-color: #D97706;
+    }
+
+    /* ── Portfolio placeholder shimmer ── */
+    @keyframes shimmer {
+      0%   { background-position: -400px 0; }
+      100% { background-position:  400px 0; }
+    }
+    .shimmer {
+      background: linear-gradient(90deg, #1F2937 25%, #2D3748 50%, #1F2937 75%);
+      background-size: 800px 100%;
+      animation: shimmer 2s infinite linear;
+    }
+
+    /* ── Amber gradient text ── */
+    .gradient-text {
+      background: linear-gradient(135deg, #D97706, #F59E0B);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Mobile menu ── */
+    #mobile-menu {
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    #mobile-menu.open {
+      max-height: 400px;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+<!-- ═══════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-6 py-4">
+  <div class="max-w-6xl mx-auto flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#home" class="text-xl font-bold">
+      <span class="gradient-text">이경훈</span>
+      <span class="text-muted text-sm font-normal ml-2">구조엔지니어</span>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+      <li><a href="#about"     class="hover:text-accent transition-colors">소개</a></li>
+      <li><a href="#skills"    class="hover:text-accent transition-colors">전문분야</a></li>
+      <li><a href="#portfolio" class="hover:text-accent transition-colors">포트폴리오</a></li>
+      <li><a href="#contact"   class="hover:text-accent transition-colors">연락처</a></li>
+    </ul>
+
+    <!-- CTA -->
+    <a href="#contact"
+       class="hidden md:inline-flex items-center gap-2 bg-accent hover:bg-accent-light text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors">
+      연락하기
+    </a>
+
+    <!-- Hamburger -->
+    <button id="hamburger" class="md:hidden text-muted hover:text-accent transition-colors" aria-label="메뉴">
+      <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden">
+    <ul class="max-w-6xl mx-auto flex flex-col gap-1 pt-4 pb-2 text-sm font-medium">
+      <li><a href="#about"     class="block px-4 py-2 rounded-lg hover:bg-card hover:text-accent transition-colors">소개</a></li>
+      <li><a href="#skills"    class="block px-4 py-2 rounded-lg hover:bg-card hover:text-accent transition-colors">전문분야</a></li>
+      <li><a href="#portfolio" class="block px-4 py-2 rounded-lg hover:bg-card hover:text-accent transition-colors">포트폴리오</a></li>
+      <li><a href="#contact"   class="block px-4 py-2 rounded-lg hover:bg-card hover:text-accent transition-colors">연락처</a></li>
+      <li><a href="#contact"   class="block px-4 py-2 mt-1 bg-accent text-white text-center rounded-lg font-semibold">연락하기</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════ -->
+<section id="home" class="hero-pattern min-h-screen flex items-center relative overflow-hidden">
+  <!-- Glow orbs -->
+  <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-accent opacity-5 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-accent-light opacity-5 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto px-6 py-32 w-full">
+    <div class="max-w-3xl">
+      <!-- Badge -->
+      <span class="inline-flex items-center gap-2 bg-card border border-accent/30 text-accent text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
+        <span class="w-2 h-2 bg-accent rounded-full animate-pulse"></span>
+        현재 프로젝트 진행 중
+      </span>
+
+      <!-- Name -->
+      <h1 class="text-5xl md:text-7xl font-black leading-tight mb-4">
+        이경훈
+      </h1>
+
+      <!-- Title -->
+      <h2 class="text-xl md:text-2xl font-medium text-muted mb-3">
+        건축구조기술사 &nbsp;·&nbsp; 구조엔지니어
+      </h2>
+
+      <!-- Typing animation -->
+      <p class="text-2xl md:text-3xl font-bold text-accent min-h-[2.5rem] mb-8">
+        <span id="typed-text"></span><span class="cursor"></span>
+      </p>
+
+      <!-- Description -->
+      <p class="text-muted text-base md:text-lg leading-relaxed max-w-xl mb-10">
+        구조물의 안전과 성능을 책임지는 건축구조 전문가입니다.
+        정밀한 해석과 경험 기반의 판단으로 건축물의 생애주기 전반을 지원합니다.
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-wrap gap-4">
+        <a href="#portfolio"
+           class="inline-flex items-center gap-2 bg-accent hover:bg-accent-light text-white font-semibold px-6 py-3 rounded-xl transition-all hover:shadow-lg hover:shadow-accent/25">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0l-7 7m7-7l-7-7"/>
+          </svg>
+          프로젝트 보기
+        </a>
+        <a href="#contact"
+           class="inline-flex items-center gap-2 border border-muted/40 hover:border-accent text-primary hover:text-accent font-semibold px-6 py-3 rounded-xl transition-all">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          연락하기
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-muted/50 text-xs animate-bounce">
+    <span>Scroll</span>
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════════ -->
+<section id="about" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <!-- Section header -->
+    <div class="reveal text-center mb-16">
+      <p class="text-accent text-sm font-semibold tracking-widest uppercase mb-2">About</p>
+      <h2 class="text-3xl md:text-4xl font-bold">소개</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <!-- Left: Text -->
+      <div class="reveal space-y-5">
+        <h3 class="text-2xl font-bold">
+          안전한 구조물을 위한<br />
+          <span class="gradient-text">전문적인 구조해석</span>
+        </h3>
+        <p class="text-muted leading-relaxed">
+          건축구조기술사 자격을 보유한 구조엔지니어로서, 신축 건축물의 구조설계부터
+          기존 건물의 안전진단 및 내진성능평가까지 폭넓은 업무를 수행하고 있습니다.
+        </p>
+        <p class="text-muted leading-relaxed">
+          다양한 규모와 용도의 건축물에 대한 구조 검토 경험을 바탕으로,
+          구조적 안전성과 경제적 설계의 균형을 추구합니다.
+        </p>
+        <p class="text-muted leading-relaxed">
+          현장 경험과 이론적 지식을 겸비하여 설계단계부터 시공, 유지관리에 이르는
+          건축물 생애주기 전반에 걸친 기술 지원을 제공합니다.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <span class="px-3 py-1 bg-card border border-accent/20 text-accent text-sm rounded-full">건축구조기술사</span>
+          <span class="px-3 py-1 bg-card border border-muted/20 text-muted text-sm rounded-full">KBC 2016</span>
+          <span class="px-3 py-1 bg-card border border-muted/20 text-muted text-sm rounded-full">ETABS</span>
+          <span class="px-3 py-1 bg-card border border-muted/20 text-muted text-sm rounded-full">MIDAS</span>
+          <span class="px-3 py-1 bg-card border border-muted/20 text-muted text-sm rounded-full">SAP2000</span>
+        </div>
+      </div>
+
+      <!-- Right: Stats -->
+      <div class="reveal grid grid-cols-2 gap-4">
+        <div class="bg-card border border-muted/10 rounded-2xl p-6 flex flex-col gap-2 hover:border-accent/40 transition-colors">
+          <span class="text-4xl font-black gradient-text">10+</span>
+          <span class="text-sm text-muted">년 경력</span>
+        </div>
+        <div class="bg-card border border-muted/10 rounded-2xl p-6 flex flex-col gap-2 hover:border-accent/40 transition-colors">
+          <span class="text-4xl font-black gradient-text">100+</span>
+          <span class="text-sm text-muted">완료 프로젝트</span>
+        </div>
+        <div class="bg-card border border-muted/10 rounded-2xl p-6 flex flex-col gap-2 hover:border-accent/40 transition-colors">
+          <span class="text-4xl font-black gradient-text">50+</span>
+          <span class="text-sm text-muted">안전진단 건수</span>
+        </div>
+        <div class="bg-card border border-muted/10 rounded-2xl p-6 flex flex-col gap-2 hover:border-accent/40 transition-colors">
+          <span class="text-4xl font-black gradient-text">1</span>
+          <span class="text-sm text-muted">건축구조기술사 자격</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SKILLS
+════════════════════════════════════════════════ -->
+<section id="skills" class="py-24 px-6 bg-card/30">
+  <div class="max-w-6xl mx-auto">
+    <!-- Section header -->
+    <div class="reveal text-center mb-16">
+      <p class="text-accent text-sm font-semibold tracking-widest uppercase mb-2">Expertise</p>
+      <h2 class="text-3xl md:text-4xl font-bold">전문 분야</h2>
+    </div>
+
+    <!-- Main skill cards -->
+    <div class="grid md:grid-cols-3 gap-6 mb-14">
+      <!-- Card 1 -->
+      <div class="skill-card reveal bg-card border border-muted/10 rounded-2xl p-8">
+        <div class="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold mb-3">건축구조설계</h3>
+        <p class="text-muted text-sm leading-relaxed mb-4">
+          RC, SRC, Steel 구조물에 대한 구조계획 및 구조해석,
+          설계도서 작성까지 건축구조설계 전 과정을 담당합니다.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs bg-bg border border-muted/20 text-muted px-2 py-0.5 rounded-md">RC 구조</span>
+          <span class="text-xs bg-bg border border-muted/20 text-muted px-2 py-0.5 rounded-md">SRC 구조</span>
+          <span class="text-xs bg-bg border border-muted/20 text-muted px-2 py-0.5 rounded-md">강구조</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="skill-card reveal bg-card border border-muted/10 rounded-2xl p-8" style="transition-delay:0.1s">
+        <div class="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold mb-3">내진성능평가</h3>
+        <p class="text-muted text-sm leading-relaxed mb-4">
+          기존 건축물의 내진성능을 평가하고 필요시 내진보강 방안을
+          제시합니다. 성능기반 내진설계 기법을 적용합니다.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs bg-bg border border-muted/20 text-muted px-2 py-0.5 rounded-md">비선형해석</span>
+          <span class="text-xs bg-bg border border-muted/20 text-muted px-2 py-0.5 rounded-md">성능기반설계</span>
+          <span class="text-xs bg-bg border border-muted/20 text-muted px-2 py-0.5 rounded-md">내진보강</span>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="skill-card reveal bg-card border border-muted/10 rounded-2xl p-8" style="transition-delay:0.2s">
+        <div class="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold mb-3">안전진단</h3>
+        <p class="text-muted text-sm leading-relaxed mb-4">
+          노후 건축물 및 시설물에 대한 정밀안전진단을 수행하고
+          보수·보강 방향을 제시합니다.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs bg-bg border border-muted/20 text-muted px-2 py-0.5 rounded-md">정밀안전점검</span>
+          <span class="text-xs bg-bg border border-muted/20 text-muted px-2 py-0.5 rounded-md">정밀안전진단</span>
+          <span class="text-xs bg-bg border border-muted/20 text-muted px-2 py-0.5 rounded-md">보수·보강</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tools / Tech tags -->
+    <div class="reveal text-center">
+      <p class="text-muted text-sm mb-4">사용 도구 및 기술</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <span class="px-4 py-2 bg-card border border-accent/20 text-primary text-sm rounded-lg font-medium">ETABS</span>
+        <span class="px-4 py-2 bg-card border border-accent/20 text-primary text-sm rounded-lg font-medium">MIDAS Gen</span>
+        <span class="px-4 py-2 bg-card border border-accent/20 text-primary text-sm rounded-lg font-medium">SAP2000</span>
+        <span class="px-4 py-2 bg-card border border-muted/20 text-muted text-sm rounded-lg">AutoCAD</span>
+        <span class="px-4 py-2 bg-card border border-muted/20 text-muted text-sm rounded-lg">Revit</span>
+        <span class="px-4 py-2 bg-card border border-muted/20 text-muted text-sm rounded-lg">Excel VBA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     PORTFOLIO
+════════════════════════════════════════════════ -->
+<section id="portfolio" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <!-- Section header -->
+    <div class="reveal text-center mb-16">
+      <p class="text-accent text-sm font-semibold tracking-widest uppercase mb-2">Portfolio</p>
+      <h2 class="text-3xl md:text-4xl font-bold">포트폴리오</h2>
+      <p class="text-muted mt-3">진행한 주요 프로젝트를 소개합니다</p>
+    </div>
+
+    <!-- Coming soon banner -->
+    <div class="reveal bg-card border border-accent/20 rounded-2xl p-8 text-center mb-10">
+      <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+      </div>
+      <h3 class="text-xl font-bold mb-2">준비 중입니다</h3>
+      <p class="text-muted text-sm max-w-md mx-auto">
+        포트폴리오 콘텐츠를 준비 중입니다. 주요 프로젝트 사례가 곧 업데이트됩니다.
+      </p>
+    </div>
+
+    <!-- Placeholder cards grid -->
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Placeholder 1 -->
+      <div class="reveal bg-card border border-muted/10 rounded-2xl overflow-hidden">
+        <div class="shimmer h-44 w-full"></div>
+        <div class="p-5 space-y-3">
+          <div class="shimmer h-4 w-3/4 rounded-md"></div>
+          <div class="shimmer h-3 w-full rounded-md"></div>
+          <div class="shimmer h-3 w-2/3 rounded-md"></div>
+          <div class="flex gap-2 pt-1">
+            <div class="shimmer h-6 w-16 rounded-full"></div>
+            <div class="shimmer h-6 w-20 rounded-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Placeholder 2 -->
+      <div class="reveal bg-card border border-muted/10 rounded-2xl overflow-hidden" style="transition-delay:0.1s">
+        <div class="shimmer h-44 w-full"></div>
+        <div class="p-5 space-y-3">
+          <div class="shimmer h-4 w-2/3 rounded-md"></div>
+          <div class="shimmer h-3 w-full rounded-md"></div>
+          <div class="shimmer h-3 w-3/4 rounded-md"></div>
+          <div class="flex gap-2 pt-1">
+            <div class="shimmer h-6 w-14 rounded-full"></div>
+            <div class="shimmer h-6 w-18 rounded-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Placeholder 3 -->
+      <div class="reveal bg-card border border-muted/10 rounded-2xl overflow-hidden" style="transition-delay:0.2s">
+        <div class="shimmer h-44 w-full"></div>
+        <div class="p-5 space-y-3">
+          <div class="shimmer h-4 w-4/5 rounded-md"></div>
+          <div class="shimmer h-3 w-full rounded-md"></div>
+          <div class="shimmer h-3 w-1/2 rounded-md"></div>
+          <div class="flex gap-2 pt-1">
+            <div class="shimmer h-6 w-20 rounded-full"></div>
+            <div class="shimmer h-6 w-16 rounded-full"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════════════ -->
+<section id="contact" class="py-24 px-6 bg-card/30">
+  <div class="max-w-6xl mx-auto">
+    <!-- Section header -->
+    <div class="reveal text-center mb-16">
+      <p class="text-accent text-sm font-semibold tracking-widest uppercase mb-2">Contact</p>
+      <h2 class="text-3xl md:text-4xl font-bold">연락처</h2>
+      <p class="text-muted mt-3">프로젝트 협업 또는 문의사항이 있으시면 연락 주세요</p>
+    </div>
+
+    <div class="max-w-lg mx-auto reveal">
+      <!-- Contact card -->
+      <div class="bg-card border border-muted/10 rounded-2xl p-8 hover:border-accent/30 transition-colors">
+        <!-- Icon -->
+        <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </div>
+
+        <h3 class="text-xl font-bold text-center mb-2">이메일로 연락하기</h3>
+        <p class="text-muted text-sm text-center mb-6">
+          구조설계, 내진성능평가, 안전진단 관련 문의를 환영합니다.
+        </p>
+
+        <!-- Email display -->
+        <div class="bg-bg border border-muted/20 rounded-xl px-5 py-4 flex items-center justify-between mb-6 group">
+          <div class="flex items-center gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/>
+            </svg>
+            <span class="text-sm font-medium break-all">2ganggujo@naver.com</span>
+          </div>
+          <button onclick="copyEmail()" title="이메일 복사"
+            class="text-muted hover:text-accent transition-colors flex-shrink-0 ml-2">
+            <svg id="copy-icon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Email button -->
+        <a href="mailto:2ganggujo@naver.com"
+           class="flex items-center justify-center gap-2 w-full bg-accent hover:bg-accent-light text-white font-semibold py-3 px-6 rounded-xl transition-all hover:shadow-lg hover:shadow-accent/25">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+          </svg>
+          이메일 보내기
+        </a>
+
+        <!-- Toast -->
+        <div id="copy-toast"
+          class="hidden mt-4 text-center text-xs text-accent font-medium py-2 bg-accent/10 rounded-lg">
+          이메일 주소가 복사되었습니다!
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer class="border-t border-muted/10 py-10 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted">
+    <div class="flex items-center gap-2">
+      <span class="gradient-text font-bold">이경훈</span>
+      <span>·</span>
+      <span>구조엔지니어 &amp; 건축구조기술사</span>
+    </div>
+    <p>© 2026 이경훈. All rights reserved.</p>
+    <div class="flex items-center gap-4">
+      <a href="#home"     class="hover:text-accent transition-colors">Top</a>
+      <a href="#about"    class="hover:text-accent transition-colors">소개</a>
+      <a href="#contact"  class="hover:text-accent transition-colors">연락처</a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════════ -->
+<script>
+  /* ── Typing animation ── */
+  const phrases = [
+    '건축구조기술사',
+    '구조설계 전문가',
+    '내진성능 평가사',
+    '안전진단 전문가',
+  ];
+  let phraseIdx = 0;
+  let charIdx   = 0;
+  let deleting  = false;
+  const el      = document.getElementById('typed-text');
+
+  function type() {
+    const current = phrases[phraseIdx];
+
+    if (!deleting) {
+      el.textContent = current.slice(0, charIdx + 1);
+      charIdx++;
+      if (charIdx === current.length) {
+        deleting = true;
+        setTimeout(type, 1800);
+        return;
+      }
+    } else {
+      el.textContent = current.slice(0, charIdx - 1);
+      charIdx--;
+      if (charIdx === 0) {
+        deleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+      }
+    }
+    setTimeout(type, deleting ? 60 : 100);
+  }
+  setTimeout(type, 600);
+
+
+  /* ── Sticky nav ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+
+  /* ── Hamburger menu ── */
+  const hamburger  = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+
+  // Close on link click
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+
+  /* ── Scroll reveal (Intersection Observer) ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+
+  /* ── Copy email ── */
+  function copyEmail() {
+    navigator.clipboard.writeText('2ganggujo@naver.com').then(() => {
+      const toast = document.getElementById('copy-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2500);
+    });
+  }
+</script>
+
+</body>
+</html>
